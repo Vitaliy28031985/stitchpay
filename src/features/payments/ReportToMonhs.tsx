@@ -65,7 +65,14 @@ const reportTotal = entriesTotal - total;
         <>
       {/* Перемикач місяців */}
 {months.length > 0 && (
-  <div className="mb-5 flex gap-2 overflow-x-auto pb-2">
+  <div className="
+    mb-5
+    grid grid-flow-col auto-cols-max gap-2
+    overflow-x-auto pb-2
+    md:grid-flow-row md:grid-cols-3 md:overflow-visible
+    lg:grid-cols-4
+    xl:grid-cols-6
+  ">
     {months.map((month) => (
       <button
         key={month.key}
@@ -73,8 +80,10 @@ const reportTotal = entriesTotal - total;
         onClick={() => setSelectedMonth(month.key)}
         aria-pressed={activeMonth === month.key}
         className={`
-          shrink-0 rounded-xl px-4 py-2 text-sm font-semibold
-          transition-colors
+          min-w-max rounded-xl px-3 py-2 text-xs font-semibold
+          transition-all duration-200
+          md:w-full md:min-w-0 md:px-2 md:text-sm
+          xl:px-3
           ${
             activeMonth === month.key
               ? 'bg-slate-900 text-white shadow-sm'
@@ -86,7 +95,7 @@ const reportTotal = entriesTotal - total;
       </button>
     ))}
   </div>
-            )}
+)}
             
             {months.length > 0 ? (
   <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
