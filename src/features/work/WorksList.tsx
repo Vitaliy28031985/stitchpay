@@ -2,38 +2,14 @@
 
 import { useEntriesStore } from "@/entities/entries/model/model"
 import { formatDate } from "@/shared/utils/formatDate";
+import { groupDataByMonth } from "@/shared/utils/groupByMonth";
 import { Trash2 } from "lucide-react";
 
 export default function WorksList() {
 
   const { data, total, deleteFunctionEntry } = useEntriesStore();
 
-  const groupedData = [...data]
-  .sort(
-    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
-  )
-  .reduce((groups, item) => {
-    const date = new Date(item.date);
-
-    const key = `${date.getFullYear()}-${date.getMonth()}`;
-
-    if (!groups[key]) {
-      groups[key] = {
-        date,
-        items: [],
-        total: 0,
-      };
-    }
-
-    groups[key].items.push(item);
-    groups[key].total += Number(item.result) || 0;
-
-    return groups;
-  }, {} as Record<string, {
-    date: Date;
-    items: typeof data;
-    total: number;
-  }>);
+const groupedData = groupDataByMonth(data);
   
   
     return (

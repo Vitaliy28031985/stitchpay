@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+
 import { TrendingUp } from 'lucide-react';
 import {
   CartesianGrid,
@@ -18,6 +18,7 @@ import { useEntriesStore } from '@/entities/entries/model/model';
 import { usePaymentsStore } from '@/entities/payments/model/store';
 import { getDashboardMetrics } from '@/features/dashboard/getDashboardMetrics';
 import RecentEntries from './RecentEntries';
+import ReportToMonths from '@/features/payments/ReportToMonhs';
 
 export function DashboardOverview() {
 
@@ -49,7 +50,9 @@ export function DashboardOverview() {
 
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <ReportToMonths />
+
+      {/* <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {dashboardMetrics.map(({ label, value, trend, tone }) => (
           <section key={label} className="rounded-2xl border border-slate-100 bg-white p-5 shadow-soft">
             <div className="flex items-center justify-between">
@@ -60,7 +63,7 @@ export function DashboardOverview() {
             {trend && <p className="mt-1 text-xs font-medium text-emerald-600">↑ {trend} до минулого місяця</p>}
           </section>
         ))}
-      </div>
+      </div> */}
 
       <div className="mt-6 grid gap-5 xl:grid-cols-[1.6fr_1fr]">
         <section className="rounded-2xl border border-slate-100 bg-white p-5 shadow-soft">
